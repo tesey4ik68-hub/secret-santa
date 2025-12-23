@@ -1,0 +1,6 @@
+
+{
+  "name": "Secret Santa Mail",
+  "description": "An interactive single-page application for a Secret Santa event. It serves as a gift drop-off point with instructions, a gift idea generator, and a festive design.",
+  "requestFramePermissions": []
+}

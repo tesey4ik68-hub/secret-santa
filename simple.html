@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Почта Тайного Санты</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e293b;
+            color: white;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(30, 41, 59, 0.8);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        h1 {
+            color: #facc15;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .idea-counter {
+            font-size: 1.2em;
+            color: #10b981;
+            margin: 20px 0;
+        }
+        button {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background-color: #2563eb;
+        }
+        .idea-display {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: rgba(250, 204, 21, 0.2);
+            border: 2px solid #facc15;
+            border-radius: 8px;
+            font-size: 1.1em;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .instructions {
+            text-align: left;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: rgba(100, 116, 139, 0.3);
+            border-radius: 8px;
+        }
+        .instructions h2 {
+            text-align: center;
+            color: #facc15;
+        }
+        .instructions ul {
+            list-style: none;
+            padding: 0;
+        }
+        .instructions li {
+            margin: 10px 0;
+            padding: 5px 0;
+        }
+        .number {
+            color: #ef4444;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎁 Почта Тайного Санты 🎁</h1>
+        <p class="idea-counter">Доступно идей подарков: <span id="counter">30</span></p>
+        
+        <button onclick="generateIdea()">🎲 Нажми, чтобы получить идею</button>
+        
+        <div id="ideaDisplay" class="idea-display">
+            Нажмите кнопку выше, чтобы получить идею для подарка!
+        </div>
+        
+        <div class="instructions">
+            <h2>Как это работает?</h2>
+            <ul>
+                <li><span class="number">1.</span>Вы тайно получили имя коллеги</li>
+                <li><span class="number">2.</span>Подготовьте для него или нее подарок</li>
+                <li><span class="number">3.</span>Аккуратно оставьте подарок здесь</li>
+                <li><span class="number">4.</span>Не забудьте забрать свой подарок в день X!</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const GIFT_IDEAS = [
+            "Что-то для уюта на рабочем столе",
+            "Вкусный чай, кофе или какао",
+            "Забавная кружка с мемом",
+            "Сертификат в книжный магазин",
+            "Настольная игра для офисных пауз",
+            "Стильный блокнот и ручка",
+            "Набор необычных сладостей",
+            "Теплые и смешные носки",
+            "Ароматическая свеча с приятным запахом",
+            "Планер или ежедневник на новый год",
+            "Набор качественных чаев в подарочной упаковке",
+            "Массажный мячик для снятия стресса",
+            "Красивая карта мира или постер",
+            "Организатор для рабочего стола",
+            "Согревающий плед или шарф",
+            "Набор для горячего шоколада",
+            "Светильник-ночник с мягким светом",
+            "Кошелек или чехол для телефона",
+            "Набор специй для гурманов",
+            "Свечи с эфирными маслами",
+            "Мини-растение в красивом горшке",
+            "Качественные наушники или блютус-колонка",
+            "Набор для приготовления кофе или чая",
+            "Интересная книга или комиксы",
+            "Косметичка с натуральными средствами",
+            "Термокружка для долгого сохранения тепла",
+            "Набор для рисования или раскрашивания",
+            "Ароматические соли для ванны",
+            "Сувенир с символикой города или страны",
+            "Календарь с мотивирующими цитатами"
+        ];
+
+        function generateIdea() {
+            const randomIndex = Math.floor(Math.random() * GIFT_IDEAS.length);
+            const idea = GIFT_IDEAS[randomIndex];
+            document.getElementById('ideaDisplay').innerHTML = '💡 ' + idea;
+        }
+
+        // Обновляем счетчик при загрузке страницы
+        document.getElementById('counter').textContent = GIFT_IDEAS.length;
+    </script>
+</body>
+</html>
